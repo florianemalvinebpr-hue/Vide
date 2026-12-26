@@ -15,6 +15,26 @@ export function ajouterAuPanier(panier: LignePanier[], produit: Produit): LigneP
   );
 }
 
+export function changerQuantite(
+  panier: LignePanier[],
+  idProduit: number,
+  ecart: number,
+): LignePanier[] {
+  const ligne = panier.find((ligne) => ligne.produit.id === idProduit);
+  if (!ligne) {
+    return panier;
+  }
+
+  const nouvelleQuantite = Math.min(ligne.produit.stock, ligne.quantite + ecart);
+  if (nouvelleQuantite <= 0) {
+    return retirerDuPanier(panier, idProduit);
+  }
+
+  return panier.map((ligne) =>
+    ligne.produit.id === idProduit ? { ...ligne, quantite: nouvelleQuantite } : ligne,
+  );
+}
+
 export function retirerDuPanier(panier: LignePanier[], idProduit: number): LignePanier[] {
   return panier.filter((ligne) => ligne.produit.id !== idProduit);
 }
