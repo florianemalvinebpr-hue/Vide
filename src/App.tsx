@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CarteProduit } from "./components/CarteProduit.tsx";
 import { catalogue } from "./catalogue.ts";
 import { formatPrix } from "./outils.ts";
-import { ajouterAuPanier, nombreArticles, totalPanier } from "./panier.ts";
+import { ajouterAuPanier, nombreArticles, quantiteDans, totalPanier } from "./panier.ts";
 import type { LignePanier, Produit } from "./types.ts";
 import { Bienvenue } from "./components/Bienvenue.tsx";
 function App() {
@@ -20,7 +20,12 @@ function App() {
  <section aria-label="Produits">
  <div className="grille">
  {catalogue.map((produit) => (
- <CarteProduit key={produit.id} produit={produit} onAjouter={ajouter} />
+ <CarteProduit
+  key={produit.id}
+  produit={produit}
+  quantiteDansPanier={quantiteDans(panier, produit.id)}
+  onAjouter={ajouter}
+ />
  ))}
  </div>
  </section>
